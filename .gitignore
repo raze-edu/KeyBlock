@@ -1,0 +1,23 @@
+# Directories containing 'cache' in their name
+*cache*/
+**/*cache*/
+
+# Forbidden/excluded file extensions
+*.env
+*.pyd
+*.pyc
+*.clangd
+
+# Python / Virtualenv / Build / PyInstaller artifacts
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+*.pyo
+*.spec.bak
+.coverage
+htmlcov/
+*.kbv
+*.kbv.tmp
+*.kbv.bak

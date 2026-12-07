@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keyblock"
+version = "0.1.0"
+description = "Windows desktop and CLI credential/attribute-block vault backed by FIDO2 YubiKey PRF"
+readme = "specs.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fido2>=2.1.1,<3.0.0",
+    "cryptography>=44.0.0,<47.0.0",
+    "PySide6>=6.8.0,<7.0.0",
+    "typer>=0.15.0,<1.0.0",
+    "rich>=13.9.0,<15.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.11.0",
+    "pytest>=8.3.0",
+    "pytest-qt>=4.4.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+keyblock-cli = "keyblock.cli.main:app"
+keyblock = "keyblock.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
